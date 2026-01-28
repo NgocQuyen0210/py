@@ -58,78 +58,16 @@ def tim_cn_dieu_kien(ds):
             cn["SoNgayCong"] != 0 and
             cn["PhuCap"] != 0):
             print(cn["MaCN"], cn["HoTen"], cn["TongThuNhap"])
+    else:
+            print("Khong co cong nhan thoa man dieu kien  ")
 
-import pandas as pd
 
-def cau_2_pandas(ds):
-    # Tạo DataFrame từ Câu 1
-    df = pd.DataFrame(ds)
-
-    print("\nDATAFRAME BAN DAU:")
-    print(df.to_string(index=False))
-
-    # -----------------
-    # 1. THÊM DỮ LIỆU
-    # -----------------
-    cn_moi = {
-        "MaCN": "CN99",
-        "HoTen": "Cong Nhan Moi",
-        "LuongNgay": 550000,
-        "SoNgayCong": 27,
-        "PhuCap": 2500000,
-        "LuongCoBan": 550000 * 27,
-        "TongThuNhap": 550000 * 27 + 2500000
-    }
-
-    df = pd.concat([df, pd.DataFrame([cn_moi])], ignore_index=True)
-
-    print("\nSAU KHI THEM CONG NHAN:")
-    print(df.to_string(index=False))
-
-    # -----------------
-    # 2. SẮP XẾP THEO THU NHẬP (GIẢM DẦN)
-    # -----------------
-    df_sorted = df.sort_values(by="TongThuNhap", ascending=False)
-
-    print("\nSAU KHI SAP XEP THEO TONG THU NHAP (GIAM DAN):")
-    print(df_sorted.to_string(index=False))
-
-    # -----------------
-    # 3. GIÁ TRỊ ĐẦU – CUỐI
-    # -----------------
-    print("\nCONG NHAN CO THU NHAP CAO NHAT:")
-    print(df_sorted.iloc[0])
-
-    print("\nCONG NHAN CO THU NHAP THAP NHAT:")
-    print(df_sorted.iloc[-1])
-
-    # -----------------
-    # 4. LỌC THEO ĐIỀU KIỆN
-    # -----------------
-    dk = (
-        (df["TongThuNhap"] > 15000000) &
-        (df["LuongNgay"] != 0) &
-        (df["SoNgayCong"] != 0) &
-        (df["PhuCap"] != 0)
-    )
-
-    print("\nCONG NHAN THOA DIEU KIEN:")
-    print(df[dk].to_string(index=False))
-
-    # -----------------
-    # 5. GHI FILE CSV
-    # -----------------
-    df.to_csv("cong_nhan.csv", index=False, encoding="utf-8-sig")
-    print("\nDa ghi file cong_nhan.csv")
 
 def main():
     ds = nhap_danh_sach_cn()   # CÂU 1
     hien_thi_bang(ds)
     tim_thu_nhap_lon_nhat(ds)
     tim_cn_dieu_kien(ds)
-
-    cau_2_pandas(ds)           # CÂU 2
-
 
 if __name__ == "__main__":
     main()
