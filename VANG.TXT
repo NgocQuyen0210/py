@@ -1,0 +1,1 @@
+ Ma GD : 1 , Loai GD : 2 , Ngay GD : 2 , Gia tri GD : 2.0 , Loai TS : vang

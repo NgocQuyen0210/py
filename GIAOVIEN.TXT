@@ -1,0 +1,4 @@
+Ho ten: 1, NS: 1, Dia chi: 1, Mon day: 1, Trinh do: 1, So nam CT: 1
+Ho ten: 2, NS: 2, Dia chi: 2, Mon day: 2, Trinh do: 2, So nam CT: 2
+Ho ten: 3, NS: 3, Dia chi: 3, Mon day: 3, Trinh do: 3, So nam CT: 3
+Ho ten: 4, NS: 4, Dia chi: 4, Mon day: 4, Trinh do: 4, So nam CT: 4
