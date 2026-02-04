@@ -54,7 +54,7 @@ def sua_so_ao_ronaldo(clb):
 
 
 def dem_duoi_20(clb):
-    return sum(1 for ct in clb.ds_cau_thu if ct.tuoi < 20)
+    return sum(1 for ct in clb.ds_cau_thu if ct.tuoi < 20) 
 
 
 def sap_xep_theo_so_ao(clb):
